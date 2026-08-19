@@ -966,7 +966,8 @@ a.info-card-value:hover { color: var(--red); }
    Scoped to .hero--video so the shared .hero styles used by
    /services/ (and any future page) stay exactly as they were.
    ═══════════════════════════════════════════ */
-.hero--video {
+.hero--video,
+.hero--photo {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -976,7 +977,8 @@ a.info-card-value:hover { color: var(--red); }
   background: var(--ink);
   overflow: hidden;
 }
-.hero--video .hero-wrap {
+.hero--video .hero-wrap,
+.hero--photo .hero-wrap {
   position: relative;
   z-index: 2;
   display: block;
@@ -986,7 +988,8 @@ a.info-card-value:hover { color: var(--red); }
   margin-inline: auto;
   padding: 96px var(--gap) 72px;
 }
-.hero--video .hero-copy { max-width: 620px; }
+.hero--video .hero-copy,
+.hero--photo .hero-copy { max-width: 620px; }
 
 /* Media layer */
 .hero-media {
@@ -1029,7 +1032,8 @@ a.info-card-value:hover { color: var(--red); }
 }
 
 /* Copy treatment on video */
-.hero--video .label-pill {
+.hero--video .label-pill,
+.hero--photo .label-pill {
   background: rgba(233,67,62,.18);
   border: 1px solid rgba(233,67,62,.55);
   color: #ffd9d7;
@@ -1037,29 +1041,35 @@ a.info-card-value:hover { color: var(--red); }
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
-.hero--video .hero-h1 {
+.hero--video .hero-h1,
+.hero--photo .hero-h1 {
   font-size: clamp(2.9rem, 6.4vw, 5.6rem);
   color: #fff;
   margin-bottom: 20px;
   text-shadow: 0 2px 26px rgba(0,0,0,.42);
 }
-.hero--video .hero-h1 .accent { color: var(--red-lt); }
-.hero--video .hero-sub {
+.hero--video .hero-h1 .accent,
+.hero--photo .hero-h1 .accent { color: var(--red-lt); }
+.hero--video .hero-sub,
+.hero--photo .hero-sub {
   font-size: 1.06rem;
   color: rgba(255,255,255,.9);
   margin-bottom: 30px;
   max-width: 500px;
   text-shadow: 0 1px 14px rgba(0,0,0,.5);
 }
-.hero--video .hero-ctas { gap: 12px; margin-bottom: 22px; }
-.hero--video .hero-ctas .btn-outline {
+.hero--video .hero-ctas,
+.hero--photo .hero-ctas { gap: 12px; margin-bottom: 22px; }
+.hero--video .hero-ctas .btn-outline,
+.hero--photo .hero-ctas .btn-outline {
   color: #fff;
   border-color: rgba(255,255,255,.42);
   background: rgba(255,255,255,.07);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
-.hero--video .hero-ctas .btn-outline:hover {
+.hero--video .hero-ctas .btn-outline:hover,
+.hero--photo .hero-ctas .btn-outline:hover {
   background: rgba(255,255,255,.16);
   border-color: rgba(255,255,255,.7);
 }
@@ -1082,9 +1092,12 @@ a.info-card-value:hover { color: var(--red); }
 }
 
 @media (max-width: 860px) {
-  .hero--video { min-height: clamp(600px, 86vh, 760px); }
-  .hero--video .hero-wrap { padding: 76px var(--gap) 56px; }
-  .hero--video .hero-copy { max-width: 100%; }
+  .hero--video,
+  .hero--photo { min-height: clamp(600px, 86vh, 760px); }
+  .hero--video .hero-wrap,
+  .hero--photo .hero-wrap { padding: 76px var(--gap) 56px; }
+  .hero--video .hero-copy,
+  .hero--photo .hero-copy { max-width: 100%; }
   .hero-video--wide { display: none; }
   .hero-video--tall { display: block; }
   .hero-media { background-image: url('/assets/images/hero-poster-mobile.jpg'); }
@@ -1102,19 +1115,46 @@ a.info-card-value:hover { color: var(--red); }
   }
 }
 @media (max-width: 700px) {
-  .hero--video .hero-wrap { padding: 60px var(--gap) 44px; }
-  .hero--video .hero-h1 { font-size: 2.7rem; }
-  .hero--video .hero-sub { font-size: .96rem; margin-bottom: 24px; }
+  .hero--video .hero-wrap,
+  .hero--photo .hero-wrap { padding: 60px var(--gap) 44px; }
+  .hero--video .hero-h1,
+  .hero--photo .hero-h1 { font-size: 2.7rem; }
+  .hero--video .hero-sub,
+  .hero--photo .hero-sub { font-size: .96rem; margin-bottom: 24px; }
 }
 @media (max-width: 520px) {
-  .hero--video .hero-ctas { flex-direction: column; }
-  .hero--video .hero-ctas .btn { width: 100%; }
-  .hero--video .hero-h1 { font-size: 2.3rem; }
+  .hero--video .hero-ctas,
+  .hero--photo .hero-ctas { flex-direction: column; }
+  .hero--video .hero-ctas .btn,
+  .hero--photo .hero-ctas .btn { width: 100%; }
+  .hero--video .hero-h1,
+  .hero--photo .hero-h1 { font-size: 2.3rem; }
 }
 
 /* Ticker sits inside the homepage hero, above the video layer, so it keeps
    its own light background there. Untouched on every other page. */
-.hero--video .ticker-wrap {
+.hero--video .ticker-wrap,
+.hero--photo .ticker-wrap {
   position: relative;
   z-index: 2;
+}
+
+
+/* Services hero — same full-bleed treatment as the homepage, static photograph
+   instead of video. The image is portrait, so object-position keeps the crew
+   member framed as the hero crops wider on desktop. */
+.hero--photo .hero-media { background: var(--ink); }
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 4%;
+  display: block;
+}
+/* Narrow viewports crop horizontally instead of vertically, so the axis that
+   matters flips: centre him rather than chasing the vertical framing. */
+@media (max-width: 860px) {
+  .hero-bg { object-position: 54% center; }
 }
