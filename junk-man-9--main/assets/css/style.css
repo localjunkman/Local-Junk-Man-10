@@ -959,3 +959,162 @@ a.info-card-value:hover { color: var(--red); }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
 }
+
+
+/* ═══════════════════════════════════════════
+   HOMEPAGE HERO — full-bleed cinematic video
+   Scoped to .hero--video so the shared .hero styles used by
+   /services/ (and any future page) stay exactly as they were.
+   ═══════════════════════════════════════════ */
+.hero--video {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(560px, 76vh, 750px);
+  background: var(--ink);
+  overflow: hidden;
+}
+.hero--video .hero-wrap {
+  position: relative;
+  z-index: 2;
+  display: block;
+  grid-template-columns: none;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 96px var(--gap) 72px;
+}
+.hero--video .hero-copy { max-width: 620px; }
+
+/* Media layer */
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--ink) url('/assets/images/hero-poster.jpg') center/cover no-repeat;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Landscape asset for wide viewports, portrait asset for narrow ones.
+   A 16:9 frame in a tall phone hero crops ~3x and buries the crew behind the
+   copy, so mobile gets its own vertically-framed render, not the desktop crop. */
+.hero-video--wide { object-position: 72% center; }
+.hero-video--tall { display: none; object-position: center 38%; }
+
+/* Readability scrim — darkens the copy side only, footage stays visible */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(100deg,
+      rgba(12,12,14,.86) 0%,
+      rgba(12,12,14,.72) 26%,
+      rgba(12,12,14,.38) 50%,
+      rgba(12,12,14,.10) 72%,
+      rgba(12,12,14,0)  100%),
+    linear-gradient(to top,
+      rgba(12,12,14,.42) 0%,
+      rgba(12,12,14,0)  38%);
+}
+
+/* Copy treatment on video */
+.hero--video .label-pill {
+  background: rgba(233,67,62,.18);
+  border: 1px solid rgba(233,67,62,.55);
+  color: #ffd9d7;
+  margin-bottom: 20px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.hero--video .hero-h1 {
+  font-size: clamp(2.9rem, 6.4vw, 5.6rem);
+  color: #fff;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 26px rgba(0,0,0,.42);
+}
+.hero--video .hero-h1 .accent { color: var(--red-lt); }
+.hero--video .hero-sub {
+  font-size: 1.06rem;
+  color: rgba(255,255,255,.9);
+  margin-bottom: 30px;
+  max-width: 500px;
+  text-shadow: 0 1px 14px rgba(0,0,0,.5);
+}
+.hero--video .hero-ctas { gap: 12px; margin-bottom: 22px; }
+.hero--video .hero-ctas .btn-outline {
+  color: #fff;
+  border-color: rgba(255,255,255,.42);
+  background: rgba(255,255,255,.07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hero--video .hero-ctas .btn-outline:hover {
+  background: rgba(255,255,255,.16);
+  border-color: rgba(255,255,255,.7);
+}
+
+/* One quiet proof line, not another badge row */
+.hero-rating {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: .82rem;
+  color: rgba(255,255,255,.82);
+  text-shadow: 0 1px 10px rgba(0,0,0,.5);
+}
+.hero-rating .stars { color: #ffc043; letter-spacing: 1.5px; font-size: .9rem; }
+.hero-rating strong { color: #fff; font-weight: 700; }
+
+/* Reduced motion — poster only, no playback */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video { display: none !important; }
+}
+
+@media (max-width: 860px) {
+  .hero--video { min-height: clamp(600px, 86vh, 760px); }
+  .hero--video .hero-wrap { padding: 76px var(--gap) 56px; }
+  .hero--video .hero-copy { max-width: 100%; }
+  .hero-video--wide { display: none; }
+  .hero-video--tall { display: block; }
+  .hero-media { background-image: url('/assets/images/hero-poster-mobile.jpg'); }
+  /* Lighter than it looks it needs to be: the copy sits on solid buttons and
+     carries its own text-shadow, so the gradient only has to lift contrast
+     behind the headline — not black out the footage. */
+  .hero-scrim {
+    background:
+      linear-gradient(to top,
+        rgba(12,12,14,.80) 0%,
+        rgba(12,12,14,.58) 24%,
+        rgba(12,12,14,.28) 48%,
+        rgba(12,12,14,.08) 74%,
+        rgba(12,12,14,0)   100%);
+  }
+}
+@media (max-width: 700px) {
+  .hero--video .hero-wrap { padding: 60px var(--gap) 44px; }
+  .hero--video .hero-h1 { font-size: 2.7rem; }
+  .hero--video .hero-sub { font-size: .96rem; margin-bottom: 24px; }
+}
+@media (max-width: 520px) {
+  .hero--video .hero-ctas { flex-direction: column; }
+  .hero--video .hero-ctas .btn { width: 100%; }
+  .hero--video .hero-h1 { font-size: 2.3rem; }
+}
+
+/* Ticker sits inside the homepage hero, above the video layer, so it keeps
+   its own light background there. Untouched on every other page. */
+.hero--video .ticker-wrap {
+  position: relative;
+  z-index: 2;
+}
